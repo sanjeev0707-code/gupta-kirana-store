@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Gupta Kirana Store | Roz ka saaman, ghar tak</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --green: #0f5132;
+      --green-2: #157347;
+      --leaf: #2fb36a;
+      --haldi: #ffb703;
+      --kesar: #fb8500;
+      --cream: #fffaf0;
+      --card: #ffffff;
+      --ink: #1c2b22;
+      --muted: #5f6f66;
+      --line: #ece4d2;
+      --radius: 22px;
+      --display: 'Baloo 2', 'Segoe UI', system-ui, sans-serif;
+      --body: 'Poppins', 'Segoe UI', system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; font-family: var(--body); color: var(--ink); background: var(--cream); line-height: 1.6; overflow-x: hidden; }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; }
+    .wrap { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
+    h1, h2, h3 { font-family: var(--display); line-height: 1.1; margin: 0; }
+
+    /* ---------- Sample notice ---------- */
+    .sample { background: #1c2b22; color: #ffe9a8; text-align: center; font-size: 12.5px; padding: 6px 12px; }
+
+    /* ---------- Nav ---------- */
+    header { position: sticky; top: 0; z-index: 50; background: rgba(255,250,240,.86); backdrop-filter: blur(12px); border-bottom: 1px solid transparent; transition: border-color .3s, box-shadow .3s; }
+    header.scrolled { border-color: var(--line); box-shadow: 0 8px 24px rgba(15,81,50,.08); }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 72px; gap: 16px; }
+    .brand { display: flex; align-items: center; gap: 12px; font-family: var(--display); font-weight: 800; font-size: 22px; color: var(--green); }
+    .mark { width: 44px; height: 44px; border-radius: 14px; background: linear-gradient(135deg, var(--leaf), var(--green)); display: grid; place-items: center; font-size: 22px; box-shadow: 0 8px 18px rgba(21,115,71,.35); transition: transform .4s cubic-bezier(.34,1.56,.64,1); }
+    .brand:hover .mark { transform: rotate(-10deg) scale(1.08); }
+    .links { display: flex; gap: 28px; font-weight: 500; font-size: 15px; color: var(--muted); }
+    .links a { position: relative; padding: 6px 0; }
+    .links a::after { content: ""; position: absolute; left: 0; bottom: 0; height: 2px; width: 0; background: var(--kesar); border-radius: 2px; transition: width .25s; }
+    .links a:hover { color: var(--green); }
+    .links a:hover::after { width: 100%; }
+    .nav-right { display: flex; align-items: center; gap: 12px; }
+    .cart { position: relative; width: 46px; height: 46px; border-radius: 14px; border: 1.5px solid var(--line); background: #fff; display: grid; place-items: center; font-size: 20px; cursor: pointer; }
+    .cart-count { position: absolute; top: -7px; right: -7px; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 999px; background: var(--kesar); color: #fff; font-size: 12px; font-weight: 600; display: grid; place-items: center; transform: scale(0); transition: transform .3s cubic-bezier(.34,1.56,.64,1); }
+    .cart-count.show { transform: scale(1); }
+    .cart.bump { animation: bump .45s; }
+    @keyframes bump { 30% { transform: scale(1.18) rotate(-8deg); } 60% { transform: scale(.94); } }
+    .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px; border-radius: 14px; font-weight: 600; font-size: 15px; border: none; cursor: pointer; transition: transform .2s, box-shadow .2s, background .2s; }
+    .btn:hover { transform: translateY(-2px); }
+    .btn.green { background: var(--green); color: #fff; box-shadow: 0 10px 22px rgba(15,81,50,.28); }
+    .btn.green:hover { background: var(--green-2); box-shadow: 0 14px 28px rgba(15,81,50,.34); }
+    .btn.haldi { background: var(--haldi); color: #3a2a00; box-shadow: 0 10px 22px rgba(255,183,3,.4); }
+    .btn.ghost { background: transparent; border: 2px solid rgba(255,255,255,.55); color: #fff; }
+    .btn.ghost:hover { background: rgba(255,255,255,.12); }
+
+    /* ---------- Hero ---------- */
+    .hero { position: relative; background: radial-gradient(1000px 520px at 85% 0%, #1c8a56 0%, transparent 60%), linear-gradient(135deg, #0b3d26 0%, #0f5132 55%, #157347 100%); color: #fff; overflow: hidden; }
+    .hero::before, .hero::after { content: ""; position: absolute; border-radius: 50%; filter: blur(60px); opacity: .5; animation: drift 14s ease-in-out infinite alternate; }
+    .hero::before { width: 380px; height: 380px; background: var(--haldi); top: -140px; right: 8%; }
+    .hero::after { width: 320px; height: 320px; background: var(--leaf); bottom: -160px; left: -80px; animation-delay: -6s; }
+    @keyframes drift { to { transform: translate(40px, 30px) scale(1.15); } }
+    .hero-in { position: relative; z-index: 2; display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px; align-items: center; padding: 84px 24px 110px; }
+    .pill { display: inline-flex; align-items: center; gap: 8px; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.28); padding: 7px 14px; border-radius: 999px; font-size: 13.5px; font-weight: 500; }
+    .pulse { width: 9px; height: 9px; border-radius: 50%; background: #7dffb0; box-shadow: 0 0 0 0 rgba(125,255,176,.7); animation: pulse 1.8s infinite; }
+    @keyframes pulse { 70% { box-shadow: 0 0 0 10px rgba(125,255,176,0); } 100% { box-shadow: 0 0 0 0 rgba(125,255,176,0); } }
+    .hero h1 { font-size: clamp(40px, 5.6vw, 68px); font-weight: 800; margin: 20px 0 16px; letter-spacing: -.01em; }
+    .hero h1 .hl { color: var(--haldi); position: relative; white-space: nowrap; }
+    .hero h1 .hl::after { content: ""; position: absolute; left: 0; right: 0; bottom: 4px; height: 10px; background: rgba(255,183,3,.28); border-radius: 6px; transform-origin: left; animation: underline 1s .7s both; }
+    @keyframes underline { from { transform: scaleX(0); } }
+    .hero p { font-size: 17.5px; opacity: .92; max-width: 520px; margin: 0 0 30px; }
+    .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+    .trust { display: flex; gap: 26px; margin-top: 38px; flex-wrap: wrap; font-size: 14px; opacity: .92; }
+    .trust span { display: inline-flex; align-items: center; gap: 8px; }
+
+    /* word-by-word entrance */
+    .rise { opacity: 0; transform: translateY(26px); animation: rise .8s cubic-bezier(.2,.8,.2,1) forwards; }
+    .d1 { animation-delay: .08s; } .d2 { animation-delay: .2s; } .d3 { animation-delay: .34s; } .d4 { animation-delay: .48s; } .d5 { animation-delay: .62s; }
+    @keyframes rise { to { opacity: 1; transform: none; } }
+
+    /* floating basket */
+    .stage { position: relative; height: 440px; }
+    .basket { position: absolute; inset: 50% auto auto 50%; transform: translate(-50%, -50%); width: 250px; height: 250px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #ffe08a, var(--haldi) 55%, var(--kesar)); display: grid; place-items: center; font-size: 118px; box-shadow: 0 30px 70px rgba(0,0,0,.35), inset 0 -18px 40px rgba(180,83,9,.35); animation: bob 5s ease-in-out infinite; }
+    .ring { position: absolute; inset: 50% auto auto 50%; width: 400px; height: 400px; margin: -200px 0 0 -200px; border: 2px dashed rgba(255,255,255,.28); border-radius: 50%; animation: spin 40s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes bob { 50% { transform: translate(-50%, calc(-50% - 14px)); } }
+    .float { position: absolute; background: #fff; color: var(--ink); border-radius: 18px; padding: 10px 14px; display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 14px; box-shadow: 0 16px 36px rgba(0,0,0,.25); animation: floaty 6s ease-in-out infinite; }
+    .float b { font-size: 26px; }
+    .float small { display: block; font-weight: 500; color: var(--muted); font-size: 12px; }
+    .f1 { top: 16px; left: 2%; animation-delay: -1s; }
+    .f2 { top: 46px; right: 0; animation-delay: -3s; }
+    .f3 { bottom: 54px; left: 0; animation-delay: -2s; }
+    .f4 { bottom: 12px; right: 6%; animation-delay: -4.5s; }
+    @keyframes floaty { 50% { transform: translateY(-16px) rotate(-2deg); } }
+    .wave { position: absolute; left: 0; right: 0; bottom: -1px; z-index: 3; display: block; width: 100%; height: 70px; }
+
+    /* ---------- Marquee ---------- */
+    .marquee { background: var(--haldi); color: #3a2a00; font-weight: 600; font-size: 15px; overflow: hidden; white-space: nowrap; border-top: 3px solid #e09f00; border-bottom: 3px solid #e09f00; }
+    .track { display: inline-flex; gap: 46px; padding: 12px 0; animation: slide 26s linear infinite; }
+    .marquee:hover .track { animation-play-state: paused; }
+    @keyframes slide { to { transform: translateX(-50%); } }
+
+    /* ---------- Sections ---------- */
+    section { padding: 84px 0; }
+    .eyebrow { font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--kesar); }
+    h2 { font-size: clamp(30px, 3.6vw, 44px); font-weight: 800; color: var(--green); margin: 8px 0 10px; }
+    .lead { color: var(--muted); max-width: 560px; margin: 0 0 38px; }
+    .head-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+
+    .reveal { opacity: 0; transform: translateY(34px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.8,.2,1); transition-delay: var(--d, 0s); }
+    .reveal.in { opacity: 1; transform: none; }
+
+    /* categories */
+    .cats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+    .cat { position: relative; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px 22px; overflow: hidden; cursor: pointer; transition: transform .3s cubic-bezier(.2,.8,.2,1), box-shadow .3s, border-color .3s; }
+    .cat::before { content: ""; position: absolute; width: 150px; height: 150px; border-radius: 50%; background: var(--tint); right: -50px; top: -50px; transition: transform .5s cubic-bezier(.2,.8,.2,1); }
+    .cat:hover { transform: translateY(-8px); box-shadow: 0 22px 44px rgba(15,81,50,.14); border-color: transparent; }
+    .cat:hover::before { transform: scale(3.4); }
+    .cat > * { position: relative; }
+    .cat .emo { font-size: 44px; display: inline-block; transition: transform .4s cubic-bezier(.34,1.56,.64,1); }
+    .cat:hover .emo { transform: scale(1.22) rotate(-8deg); }
+    .cat h3 { font-size: 21px; color: var(--green); margin: 12px 0 2px; }
+    .cat p { margin: 0; color: var(--muted); font-size: 13.5px; }
+
+    /* products */
+    .offers { background: linear-gradient(180deg, #f3faf5, var(--cream)); }
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+    .tab { border: 1.5px solid var(--line); background: #fff; color: var(--muted); padding: 9px 16px; border-radius: 999px; font-weight: 500; font-size: 14px; cursor: pointer; transition: all .2s; }
+    .tab:hover { border-color: var(--leaf); color: var(--green); }
+    .tab.on { background: var(--green); border-color: var(--green); color: #fff; }
+    .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-top: 30px; }
+    .prod { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; position: relative; transition: transform .3s, box-shadow .3s; }
+    .prod:hover { transform: translateY(-6px); box-shadow: 0 20px 40px rgba(15,81,50,.12); }
+    .prod.hide { display: none; }
+    .off { position: absolute; top: 14px; left: 14px; background: var(--kesar); color: #fff; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px; z-index: 1; }
+    .pic { height: 132px; border-radius: 16px; background: var(--tint, #f3faf5); display: grid; place-items: center; font-size: 66px; margin-bottom: 14px; overflow: hidden; }
+    .pic span { display: inline-block; transition: transform .45s cubic-bezier(.34,1.56,.64,1); }
+    .prod:hover .pic span { transform: scale(1.2) rotate(6deg); }
+    .prod h3 { font-family: var(--body); font-weight: 600; font-size: 15.5px; color: var(--ink); line-height: 1.35; }
+    .qty { color: var(--muted); font-size: 13px; margin: 2px 0 12px; }
+    .row { display: flex; align-items: center; justify-content: space-between; }
+    .price { font-family: var(--display); font-weight: 700; font-size: 22px; color: var(--green); }
+    .price s { font-family: var(--body); font-weight: 400; font-size: 13px; color: #9aa69f; margin-left: 6px; }
+    .add { border: 1.5px solid var(--leaf); background: #fff; color: var(--green-2); font-weight: 600; font-size: 13.5px; padding: 8px 16px; border-radius: 12px; cursor: pointer; transition: all .2s; }
+    .add:hover { background: var(--leaf); color: #fff; }
+    .add.done { background: var(--green); border-color: var(--green); color: #fff; }
+
+    /* stats */
+    .stats { background: linear-gradient(135deg, #0b3d26, #157347); color: #fff; border-radius: 30px; padding: 44px 36px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; text-align: center; position: relative; overflow: hidden; }
+    .stats::before { content: ""; position: absolute; width: 300px; height: 300px; border-radius: 50%; background: rgba(255,183,3,.22); filter: blur(50px); top: -120px; right: -60px; }
+    .stat { position: relative; }
+    .num { font-family: var(--display); font-weight: 800; font-size: clamp(36px, 4.4vw, 54px); color: var(--haldi); line-height: 1; }
+    .stat p { margin: 6px 0 0; opacity: .9; font-size: 14.5px; }
+
+    /* steps */
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; position: relative; }
+    .step { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 30px 26px; transition: transform .3s, box-shadow .3s; }
+    .step:hover { transform: translateY(-6px); box-shadow: 0 20px 40px rgba(15,81,50,.1); }
+    .badge { width: 58px; height: 58px; border-radius: 18px; background: linear-gradient(135deg, var(--haldi), var(--kesar)); display: grid; place-items: center; font-size: 28px; margin-bottom: 16px; box-shadow: 0 10px 22px rgba(251,133,0,.32); }
+    .step h3 { font-size: 23px; color: var(--green); margin-bottom: 6px; }
+    .step p { margin: 0; color: var(--muted); font-size: 14.5px; }
+    .step .n { float: right; font-family: var(--display); font-weight: 800; font-size: 46px; color: #f0e8d6; line-height: .9; }
+
+    /* contact */
+    .contact { display: grid; grid-template-columns: 1.1fr .9fr; gap: 24px; }
+    .panel { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 30px; }
+    .panel h3 { font-size: 24px; color: var(--green); margin-bottom: 14px; }
+    .info { display: flex; gap: 14px; align-items: flex-start; padding: 12px 0; border-bottom: 1px dashed var(--line); }
+    .info:last-child { border-bottom: none; }
+    .info b { display: block; font-size: 15px; }
+    .info span { color: var(--muted); font-size: 14px; }
+    .ico { width: 42px; height: 42px; flex: none; border-radius: 12px; background: #f3faf5; display: grid; place-items: center; font-size: 20px; }
+    .cta { background: linear-gradient(135deg, var(--haldi), var(--kesar)); border: none; color: #3a2a00; display: flex; flex-direction: column; justify-content: center; }
+    .cta h3 { color: #3a2a00; font-size: 30px; }
+    .cta p { margin: 0 0 20px; }
+
+    footer { background: #0b3d26; color: #b9d6c6; padding: 30px 0; font-size: 14px; }
+    .foot { display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .foot .brand { color: #fff; font-size: 19px; }
+
+    /* toast */
+    .toast { position: fixed; left: 50%; bottom: 28px; transform: translate(-50%, 90px); background: #1c2b22; color: #fff; padding: 12px 20px; border-radius: 14px; font-size: 14.5px; font-weight: 500; box-shadow: 0 16px 36px rgba(0,0,0,.3); opacity: 0; transition: transform .4s cubic-bezier(.2,.8,.2,1), opacity .3s; z-index: 80; pointer-events: none; }
+    .toast.show { transform: translate(-50%, 0); opacity: 1; }
+
+    /* to-top */
+    .top { position: fixed; left: 22px; bottom: 22px; width: 46px; height: 46px; border-radius: 14px; border: none; background: var(--green); color: #fff; font-size: 20px; cursor: pointer; opacity: 0; transform: translateY(20px); transition: all .3s; z-index: 60; box-shadow: 0 10px 22px rgba(15,81,50,.3); }
+    .top.show { opacity: 1; transform: none; }
+
+    @media (max-width: 940px) {
+      .links { display: none; }
+      .hero-in { grid-template-columns: 1fr; padding: 60px 24px 96px; }
+      .stage { height: 360px; }
+      .ring { width: 320px; height: 320px; margin: -160px 0 0 -160px; }
+      .basket { width: 200px; height: 200px; font-size: 96px; }
+      .cats, .grid { grid-template-columns: repeat(2, 1fr); }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .steps, .contact { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 520px) {
+      .nav-right .btn { display: none; }
+      .float small { display: none; }
+      section { padding: 60px 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .rise, .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="sample">Yeh ek SAMPLE website hai. Gupta Kirana Store ek kalpanik dukaan hai; daam aur phone number sample hain.</div>
+
+  <header id="header">
+    <div class="wrap nav">
+      <a class="brand" href="#top"><span class="mark">🛒</span>Gupta Kirana</a>
+      <nav class="links">
+        <a href="#categories">Categories</a>
+        <a href="#offers">Aaj ke offers</a>
+        <a href="#how">Order kaise karein</a>
+        <a href="#contact">Sampark</a>
+      </nav>
+      <div class="nav-right">
+        <button class="cart" id="cart" aria-label="Thaila">🧺<span class="cart-count" id="cartCount">0</span></button>
+        <a class="btn green" href="#contact">Order karein</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="hero" id="top">
+    <div class="wrap hero-in">
+      <div>
+        <span class="pill rise d1"><span class="pulse"></span>Abhi khula hai · 30 minute mein delivery</span>
+        <h1 class="rise d2">Roz ka saaman,<br /><span class="hl">ghar tak</span> taaza aur sasta</h1>
+        <p class="rise d3">Atta, dal, chawal, tel, masale, doodh, sabzi aur ghar ki har zaroorat. Ek hi dukaan, sahi daam, bharose ke saath.</p>
+        <div class="hero-btns rise d4">
+          <a class="btn haldi" href="#offers">Aaj ke offers dekhein →</a>
+          <a class="btn ghost" href="#categories">Saaman dekhein</a>
+        </div>
+        <div class="trust rise d5">
+          <span>✅ Free delivery Rs 499 se upar</span>
+          <span>🌿 Roz taaza maal</span>
+          <span>💳 UPI / Cash</span>
+        </div>
+      </div>
+
+      <div class="stage rise d3" aria-hidden="true">
+        <div class="ring"></div>
+        <div class="basket">🧺</div>
+        <div class="float f1"><b>🥛</b><div>Taaza doodh<small>subah 6 baje se</small></div></div>
+        <div class="float f2"><b>🍅</b><div>Sabzi-phal<small>roz mandi se</small></div></div>
+        <div class="float f3"><b>🌾</b><div>Chakki atta<small>10 kg Rs 399</small></div></div>
+        <div class="float f4"><b>🚴</b><div>30 min<small>ghar tak delivery</small></div></div>
+      </div>
+    </div>
+    <svg class="wave" viewBox="0 0 1440 70" preserveAspectRatio="none"><path fill="#ffb703" d="M0,40 C240,80 480,0 720,30 C960,60 1200,10 1440,40 L1440,70 L0,70 Z"/></svg>
+  </div>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="track">
+      <span>🔥 Sarson tel 1 L sirf Rs 149</span><span>🎉 Rs 999 ki kharid par 1 kg cheeni FREE</span><span>🥭 Taaze phal roz subah</span><span>🚴 30 minute mein ghar tak</span><span>🧼 Safai ke saaman par 15% tak chhoot</span>
+      <span>🔥 Sarson tel 1 L sirf Rs 149</span><span>🎉 Rs 999 ki kharid par 1 kg cheeni FREE</span><span>🥭 Taaze phal roz subah</span><span>🚴 30 minute mein ghar tak</span><span>🧼 Safai ke saaman par 15% tak chhoot</span>
+    </div>
+  </div>
+
+  <section id="categories">
+    <div class="wrap">
+      <div class="reveal">
+        <span class="eyebrow">Sab kuch ek jagah</span>
+        <h2>Kya chahiye aaj?</h2>
+        <p class="lead">Rasoi se lekar safai tak, ghar ki har cheez yahin milti hai.</p>
+      </div>
+      <div class="cats">
+        <div class="cat reveal" style="--tint:#fff3d6; --d:.00s"><span class="emo">🌾</span><h3>Atta, Dal, Chawal</h3><p>Chakki atta, basmati, sabhi dalein</p></div>
+        <div class="cat reveal" style="--tint:#ffe9d2; --d:.06s"><span class="emo">🫙</span><h3>Tel aur Ghee</h3><p>Sarson, refined, desi ghee</p></div>
+        <div class="cat reveal" style="--tint:#ffe0e0; --d:.12s"><span class="emo">🌶️</span><h3>Masale</h3><p>Khade aur pise masale</p></div>
+        <div class="cat reveal" style="--tint:#e6f0ff; --d:.18s"><span class="emo">🥛</span><h3>Doodh, Dahi, Paneer</h3><p>Roz subah taaza</p></div>
+        <div class="cat reveal" style="--tint:#e3f7ea; --d:.00s"><span class="emo">🥬</span><h3>Sabzi aur Phal</h3><p>Seedha mandi se</p></div>
+        <div class="cat reveal" style="--tint:#fff0c9; --d:.06s"><span class="emo">🍪</span><h3>Namkeen, Biscuit</h3><p>Chai ke saath ka sab kuch</p></div>
+        <div class="cat reveal" style="--tint:#e8f6ff; --d:.12s"><span class="emo">🧼</span><h3>Safai ka Saaman</h3><p>Sabun, detergent, phenyl</p></div>
+        <div class="cat reveal" style="--tint:#f3e8ff; --d:.18s"><span class="emo">🧴</span><h3>Personal Care</h3><p>Shampoo, tel, toothpaste</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="offers" id="offers">
+    <div class="wrap">
+      <div class="head-row reveal">
+        <div>
+          <span class="eyebrow">Sabse zyada bikne wale</span>
+          <h2>Aaj ke offers</h2>
+        </div>
+        <div class="tabs" id="tabs">
+          <button class="tab on" data-f="all">Sab</button>
+          <button class="tab" data-f="rasoi">Rasoi</button>
+          <button class="tab" data-f="taaza">Taaza</button>
+          <button class="tab" data-f="ghar">Ghar</button>
+        </div>
+      </div>
+      <div class="grid" id="grid">
+        <div class="prod reveal" data-c="rasoi" style="--tint:#fff3d6; --d:.00s"><span class="off">17% OFF</span><div class="pic"><span>🌾</span></div><h3>Chakki Fresh Atta</h3><div class="qty">10 kg</div><div class="row"><div class="price">Rs 399<s>Rs 480</s></div><button class="add">+ Add</button></div></div>
+        <div class="prod reveal" data-c="rasoi" style="--tint:#ffe9d2; --d:.06s"><span class="off">12% OFF</span><div class="pic"><span>🫙</span></div><h3>Kachchi Ghani Sarson Tel</h3><div class="qty">1 litre</div><div class="row"><div class="price">Rs 149<s>Rs 170</s></div><button class="add">+ Add</button></div></div>
+        <div class="prod reveal" data-c="rasoi" style="--tint:#fdf0d5; --d:.12s"><div class="pic"><span>🍚</span></div><h3>Basmati Chawal</h3><div class="qty">5 kg</div><div class="row"><div class="price">Rs 549</div><button class="add">+ Add</button></div></div>
+        <div class="prod reveal" data-c="rasoi" style="--tint:#fff0c9; --d:.18s"><span class="off">10% OFF</span><div class="pic"><span>🫘</span></div><h3>Arhar (Toor) Dal</h3><div class="qty">1 kg</div><div class="row"><div class="price">Rs 162<s>Rs 180</s></div><button class="add">+ Add</button></div></div>
+        <div class="prod reveal" data-c="taaza" style="--tint:#e6f0ff; --d:.00s"><div class="pic"><span>🥛</span></div><h3>Taaza Doodh (Full Cream)</h3><div class="qty">1 litre</div><div class="row"><div class="price">Rs 68</div><button class="add">+ Add</button></div></div>
+        <div class="prod reveal" data-c="taaza" style="--tint:#ffe0e0; --d:.06s"><span class="off">Taaza</span><div class="pic"><span>🍅</span></div><h3>Desi Tamatar</h3><div class="qty">1 kg</div><div class="row"><div class="price">Rs 40</div><button class="add">+ Add</button></div></div>
+        <div class="prod reveal" data-c="taaza" style="--tint:#fff3d6; --d:.12s"><div class="pic"><span>🍌</span></div><h3>Kela</h3><div class="qty">1 darjan</div><div class="row"><div class="price">Rs 60</div><button class="add">+ Add</button></div></div>
+        <div class="prod reveal" data-c="ghar" style="--tint:#e8f6ff; --d:.18s"><span class="off">15% OFF</span><div class="pic"><span>🧼</span></div><h3>Kapde Dhone ka Powder</h3><div class="qty">2 kg</div><div class="row"><div class="price">Rs 255<s>Rs 300</s></div><button class="add">+ Add</button></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="stats reveal">
+        <div class="stat"><div class="num" data-to="25" data-suffix="+">0</div><p>saal se aapki sewa</p></div>
+        <div class="stat"><div class="num" data-to="5000" data-suffix="+">0</div><p>khush parivaar</p></div>
+        <div class="stat"><div class="num" data-to="2000" data-suffix="+">0</div><p>products dukaan mein</p></div>
+        <div class="stat"><div class="num" data-to="30" data-suffix=" min">0</div><p>mein ghar tak delivery</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how" style="padding-top: 0;">
+    <div class="wrap">
+      <div class="reveal">
+        <span class="eyebrow">Bilkul aasan</span>
+        <h2>Order kaise karein?</h2>
+        <p class="lead">Teen kadam, aur saaman aapke darwaze par.</p>
+      </div>
+      <div class="steps">
+        <div class="step reveal" style="--d:.00s"><span class="n">1</span><div class="badge">📝</div><h3>List bhejein</h3><p>Phone ya WhatsApp par apni saaman ki list bhej dein.</p></div>
+        <div class="step reveal" style="--d:.1s"><span class="n">2</span><div class="badge">🧺</div><h3>Hum pack karein</h3><p>Taaza aur sahi maal chun kar turant pack karte hain.</p></div>
+        <div class="step reveal" style="--d:.2s"><span class="n">3</span><div class="badge">🚴</div><h3>Ghar par paayein</h3><p>30 minute mein delivery. Payment cash ya UPI se.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" style="padding-top: 0;">
+    <div class="wrap">
+      <div class="contact">
+        <div class="panel reveal">
+          <h3>Dukaan ki jaankari</h3>
+          <div class="info"><div class="ico">📍</div><div><b>Pata</b><span>Shop No. 7, Sabzi Mandi Road, Sector 22, Noida, UP - 201301</span></div></div>
+          <div class="info"><div class="ico">🕖</div><div><b>Samay</b><span>Roz subah 7:00 baje se raat 10:00 baje tak (Ravivaar bhi khula)</span></div></div>
+          <div class="info"><div class="ico">📞</div><div><b>Phone / WhatsApp</b><span>90000 00002 (sample number)</span></div></div>
+          <div class="info"><div class="ico">🚚</div><div><b>Delivery</b><span>3 km ke andar. Rs 499 se upar free, warna Rs 20.</span></div></div>
+        </div>
+        <div class="panel cta reveal" style="--d:.1s">
+          <h3>Aaj ka saaman abhi mangwayein</h3>
+          <p>List bhejiye, baaki hum sambhal lenge.</p>
+          <div><a class="btn green" href="#top">📞 90000 00002</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap foot">
+      <span class="brand"><span class="mark" style="width:36px;height:36px;font-size:18px;border-radius:11px;">🛒</span>Gupta Kirana Store</span>
+      <span>Sample website · sabhi jaankari kalpanik hai</span>
+    </div>
+  </footer>
+
+  <button class="top" id="toTop" aria-label="Upar jaayein">↑</button>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script>
+    // Header shadow + upar jaane ka button
+    var header = document.getElementById('header');
+    var toTop = document.getElementById('toTop');
+    window.addEventListener('scroll', function () {
+      header.classList.toggle('scrolled', window.scrollY > 10);
+      toTop.classList.toggle('show', window.scrollY > 600);
+    }, { passive: true });
+    toTop.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+
+    // Scroll par cheezein dheere se aana + numbers ka ginna
+    function countUp(el) {
+      var to = +el.dataset.to, suffix = el.dataset.suffix || '', start = null, dur = 1600;
+      function tick(t) {
+        if (!start) start = t;
+        var p = Math.min((t - start) / dur, 1);
+        var eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = Math.round(to * eased).toLocaleString('en-IN') + suffix;
+        if (p < 1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    }
+    var seen = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('in');
+        entry.target.querySelectorAll('.num').forEach(countUp);
+        seen.unobserve(entry.target);
+      });
+    }, { threshold: 0.15 });
+    document.querySelectorAll('.reveal').forEach(function (el) { seen.observe(el); });
+
+    // Products ke filter tabs
+    document.getElementById('tabs').addEventListener('click', function (e) {
+      var tab = e.target.closest('.tab');
+      if (!tab) return;
+      document.querySelectorAll('.tab').forEach(function (t) { t.classList.toggle('on', t === tab); });
+      var f = tab.dataset.f;
+      document.querySelectorAll('.prod').forEach(function (p) {
+        p.classList.toggle('hide', f !== 'all' && p.dataset.c !== f);
+        p.classList.add('in');
+      });
+    });
+
+    // "Add" button: thaile ki ginti (sirf demo, asli order nahi hota)
+    var count = 0, cart = document.getElementById('cart'), badge = document.getElementById('cartCount'), toast = document.getElementById('toast'), toastTimer;
+    function showToast(text) {
+      toast.textContent = text;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () { toast.classList.remove('show'); }, 1800);
+    }
+    document.getElementById('grid').addEventListener('click', function (e) {
+      var btn = e.target.closest('.add');
+      if (!btn) return;
+      count += 1;
+      badge.textContent = count;
+      badge.classList.add('show');
+      cart.classList.remove('bump'); void cart.offsetWidth; cart.classList.add('bump');
+      btn.textContent = '✓ Added'; btn.classList.add('done');
+      setTimeout(function () { btn.textContent = '+ Add'; btn.classList.remove('done'); }, 1200);
+      showToast(btn.closest('.prod').querySelector('h3').textContent + ' thaile mein daal diya');
+    });
+    cart.addEventListener('click', function () {
+      showToast(count ? 'Thaile mein ' + count + ' saaman hai (yeh sirf demo hai)' : 'Thaila abhi khaali hai');
+    });
+  </script>
+
+  <!-- ===== CHATBOT: yeh ek tag Render par chal rahe chatbot server se chat button le aata hai ===== -->
+  <script src="https://website-chatbot-84ts.onrender.com/widget.js"
+          data-company="gupta"
+          data-title="Gupta Kirana Store"
+          data-color="#0f5132"
+          data-greeting="Namaste! Main Gupta Kirana ka assistant hoon. Saaman, daam, delivery ya timing ke baare mein poochiye."
+          data-suggestions="Delivery free hai?|Dukaan kab khulti hai?|Atta ka daam?|Order kaise karein?"></script>
+
+</body>
+</html>
